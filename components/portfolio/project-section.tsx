@@ -12,10 +12,11 @@ import { darkButton } from './styles';
 type ProjectSectionProps = {
 	defaultOpen?: boolean;
 	project: Project;
+	secondary?: boolean;
 	tone: number;
 };
 
-export function ProjectSection({ defaultOpen = false, project, tone }: ProjectSectionProps) {
+export function ProjectSection({ defaultOpen = false, project, secondary = false, tone }: ProjectSectionProps) {
 	const panelId = `${project.id}-details`;
 
 	return (
@@ -26,6 +27,7 @@ export function ProjectSection({ defaultOpen = false, project, tone }: ProjectSe
 			<ProjectAccordion
 				defaultOpen={defaultOpen}
 				panelId={panelId}
+				secondary={secondary}
 				tone={tone}
 				summary={
 					<>
@@ -41,8 +43,8 @@ export function ProjectSection({ defaultOpen = false, project, tone }: ProjectSe
 									{project.status}
 								</span>
 							)}
-							<span className='block text-[12px] font-semibold uppercase tracking-[.14em] text-portfolio-title'>{project.type}</span>
-							<span className='title-font mt-0.5 block text-[clamp(26px,2.1vw,28px)] font-semibold leading-tight tracking-[-.035em]'>{project.title}</span>
+							<span className={`block font-semibold uppercase tracking-[.14em] text-portfolio-title ${secondary ? 'text-[11px]' : 'text-[12px]'}`}>{project.type}</span>
+							<span className={`title-font mt-0.5 block font-semibold leading-tight tracking-[-.035em] ${secondary ? 'text-[clamp(22px,2vw,25px)]' : 'text-[clamp(26px,2.1vw,28px)]'}`}>{project.title}</span>
 						</div>
 
 						<ul

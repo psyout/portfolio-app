@@ -105,8 +105,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 								</div>
 								<div className='mt-7 rounded-2xl bg-portfolio-sea-glass p-6 min-[760px]:p-8'>
 									<h3 className='m-0 text-sm font-bold uppercase tracking-[.12em] text-portfolio-title'>Key decisions and implementation</h3>
-									<ul className='mb-0 mt-5 grid gap-4 pl-5 text-[16px] leading-[1.65]'>
-										{project.caseStudy.approach.map((step) => <li key={step}>{step}</li>)}
+									<ul className='mb-0 mt-5 grid list-outside list-disc gap-4 pl-6 text-[16px] leading-[1.65] marker:text-portfolio-title'>
+										{project.caseStudy.approach.map((step) => <li className='pl-1' key={step}>{step}</li>)}
 									</ul>
 								</div>
 								<div className='mt-8 border-l-4 border-portfolio-title pl-5'>

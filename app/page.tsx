@@ -29,14 +29,18 @@ export default function Home() {
             {featuredProjects.map((project, index) => (
 				<ProjectSection defaultOpen={index === 0} key={project.id} project={project} tone={index} />
             ))}
-            <section className="px-5 pb-2 pt-8 min-[761px]:px-8" aria-labelledby="more-work-title">
-              <div className="mx-auto max-w-240">
-                <h2 id="more-work-title" className="m-0 text-[clamp(24px,3vw,30px)] font-semibold">More work</h2>
+            <section className="mt-10 border-y border-portfolio-line bg-portfolio-sea-glass py-8 min-[761px]:mt-14 min-[761px]:py-10" aria-labelledby="more-work-title">
+              <div className="px-5 min-[761px]:px-8">
+                <div className="mx-auto max-w-240 border-b border-portfolio-line pb-5">
+                  <p className="m-0 text-[11px] font-bold uppercase tracking-[.16em] text-portfolio-title">Additional projects · {moreProjects.length}</p>
+                  <h2 id="more-work-title" className="mb-0 mt-2 text-[clamp(25px,3vw,32px)] font-semibold">More work</h2>
+                  <p className="mb-0 mt-2 max-w-150 text-[14px] leading-relaxed text-portfolio-text/70">Earlier projects across interface design, React, and API development.</p>
+                </div>
               </div>
+              {moreProjects.map((project, index) => (
+                <ProjectSection key={project.id} project={project} tone={featuredProjects.length + index} secondary />
+              ))}
             </section>
-            {moreProjects.map((project, index) => (
-              <ProjectSection key={project.id} project={project} tone={featuredProjects.length + index} />
-            ))}
           </div>
           <ExperienceSection />
         </div>
