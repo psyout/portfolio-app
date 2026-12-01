@@ -27,9 +27,9 @@ export default function Home() {
               <WorkIntro />
             </MotionReveal>
             {featuredProjects.map((project, index) => (
-				<ProjectSection defaultOpen={index === 0} key={project.id} project={project} tone={index} />
+				<ProjectSection defaultOpen={index === 0} key={project.id} lastInGroup={index === featuredProjects.length - 1} project={project} tone={index} />
             ))}
-            <section className="mt-10 border-y border-portfolio-line py-8 min-[761px]:mt-14 min-[761px]:py-10" aria-labelledby="more-work-title">
+            <section className="mt-10 py-8 min-[761px]:mt-14 min-[761px]:py-10" aria-labelledby="more-work-title">
               <div className="px-5 min-[761px]:px-8">
                 <div className="mx-auto max-w-240 border-b border-portfolio-line pb-5">
                   <p className="m-0 text-[11px] font-bold uppercase tracking-[.16em] text-portfolio-title">Additional projects · {moreProjects.length}</p>
@@ -38,7 +38,7 @@ export default function Home() {
                 </div>
               </div>
               {moreProjects.map((project, index) => (
-                <ProjectSection key={project.id} project={project} tone={featuredProjects.length + index} secondary />
+                <ProjectSection key={project.id} lastInGroup={index === moreProjects.length - 1} project={project} tone={featuredProjects.length + index} secondary />
               ))}
             </section>
           </div>

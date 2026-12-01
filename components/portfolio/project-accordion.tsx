@@ -8,19 +8,20 @@ import MotionReveal from '@/components/ui/motion-reveal';
 type ProjectAccordionProps = {
 	children: ReactNode;
 	defaultOpen?: boolean;
+	lastInGroup?: boolean;
 	panelId: string;
 	secondary?: boolean;
 	summary: ReactNode;
 	tone: number;
 };
 
-export function ProjectAccordion({ children, defaultOpen = false, panelId, secondary = false, summary, tone }: ProjectAccordionProps) {
+export function ProjectAccordion({ children, defaultOpen = false, lastInGroup = false, panelId, secondary = false, summary, tone }: ProjectAccordionProps) {
 	const [isOpen, setIsOpen] = useState(defaultOpen);
 	const [hasInteracted, setHasInteracted] = useState(false);
 	const reduceMotion = useReducedMotion();
 
 	return (
-		<div className={`mx-auto max-w-240 ${tone === 0 ? 'border-t border-portfolio-line' : ''} ${isOpen ? '' : 'border-b border-portfolio-line'}`}>
+		<div className={`mx-auto max-w-240 ${tone === 0 ? 'border-t border-portfolio-line' : ''} ${isOpen || lastInGroup ? '' : 'border-b border-portfolio-line'}`}>
 			<MotionReveal frame>
 				<button
 					className={`group grid w-full cursor-pointer grid-cols-[1fr_auto] items-center gap-x-5 gap-y-7 border-0 bg-transparent px-1 text-left text-portfolio-text min-[760px]:grid-cols-[minmax(180px,.8fr)_minmax(260px,1fr)_auto] min-[760px]:gap-y-4 ${secondary ? 'py-5 min-[760px]:py-5' : 'py-8 min-[760px]:py-7'}`}

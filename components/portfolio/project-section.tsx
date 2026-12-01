@@ -11,12 +11,13 @@ import { darkButton } from './styles';
 
 type ProjectSectionProps = {
 	defaultOpen?: boolean;
+	lastInGroup?: boolean;
 	project: Project;
 	secondary?: boolean;
 	tone: number;
 };
 
-export function ProjectSection({ defaultOpen = false, project, secondary = false, tone }: ProjectSectionProps) {
+export function ProjectSection({ defaultOpen = false, lastInGroup = false, project, secondary = false, tone }: ProjectSectionProps) {
 	const panelId = `${project.id}-details`;
 
 	return (
@@ -26,6 +27,7 @@ export function ProjectSection({ defaultOpen = false, project, secondary = false
 			<h2 className='sr-only'>{project.title}</h2>
 			<ProjectAccordion
 				defaultOpen={defaultOpen}
+				lastInGroup={lastInGroup}
 				panelId={panelId}
 				secondary={secondary}
 				tone={tone}
@@ -60,7 +62,7 @@ export function ProjectSection({ defaultOpen = false, project, secondary = false
 						</ul>
 					</>
 				}>
-				<div className='border-b border-portfolio-line pb-12 pt-2 md:pt-4'>
+				<div className={`${lastInGroup ? '' : 'border-b border-portfolio-line'} pb-12 pt-2 md:pt-4`}>
 						<div className='grid gap-5 px-1 pb-8 min-[760px]:grid-cols-[.45fr_1.55fr] min-[760px]:items-start min-[760px]:gap-12'>
 							<p className='m-0 border-l-4 border-portfolio-lime py-1 pl-4 text-[13px] font-bold uppercase tracking-[.14em] text-portfolio-title'>Case study</p>
 							<p className='m-0 max-w-155 text-[clamp(16px,2vw,18px)] font-regular leading-normal text-portfolio-text/75 text-pretty'>{project.intro}</p>
