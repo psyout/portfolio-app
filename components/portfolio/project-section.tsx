@@ -1,4 +1,5 @@
-import { Github, Globe2 } from 'lucide-react';
+import { ArrowUpRight, Github, Globe2 } from 'lucide-react';
+import Link from 'next/link';
 import type { Project } from '@/data/portfolio';
 import MotionReveal from '@/components/ui/motion-reveal';
 import { MarkerHighlight } from './marker-highlight';
@@ -58,12 +59,10 @@ export function ProjectSection({ defaultOpen = false, project, tone }: ProjectSe
 					</>
 				}>
 				<div className='border-b border-portfolio-line pb-12 pt-2 md:pt-4'>
-					<MotionReveal>
 						<div className='grid gap-5 px-1 pb-8 min-[760px]:grid-cols-[.45fr_1.55fr] min-[760px]:items-start min-[760px]:gap-12'>
 							<p className='m-0 border-l-4 border-portfolio-lime py-1 pl-4 text-[13px] font-bold uppercase tracking-[.14em] text-portfolio-title'>Case study</p>
 							<p className='m-0 max-w-155 text-[clamp(16px,2vw,18px)] font-regular leading-normal text-portfolio-text/75 text-pretty'>{project.intro}</p>
 						</div>
-					</MotionReveal>
 
 					<MotionReveal frame>
 						<LazyProjectGallery
@@ -74,7 +73,7 @@ export function ProjectSection({ defaultOpen = false, project, tone }: ProjectSe
 					</MotionReveal>
 
 					<div className='grid grid-cols-[minmax(0,7fr)_minmax(200px,3fr)] gap-x-[clamp(44px,7vw,84px)] px-1 pt-10 max-[760px]:grid-cols-1 max-[760px]:gap-y-8'>
-						<MotionReveal className='max-[760px]:order-1'>
+						<div className='max-[760px]:order-1'>
 							<p className='m-0 text-[16px] font-bold uppercase tracking-[.14em]'>
 								<MarkerHighlight>Overview</MarkerHighlight>
 							</p>
@@ -84,16 +83,11 @@ export function ProjectSection({ defaultOpen = false, project, tone }: ProjectSe
 									text={project.story}
 								/>
 							</p>
-							<p className='mb-0 mt-4 text-[16px] leading-normal text-portfolio-text/70 text-pretty'>
-								<HighlightedText
-									highlights={project.highlights}
-									text={project.description}
-								/>
-							</p>
-						</MotionReveal>
-						<MotionReveal
-							className='max-[760px]:order-2'
-							delay={0.08}>
+							{project.description && <p className='mb-0 mt-4 text-[16px] leading-normal text-portfolio-text/70 text-pretty'>
+								<HighlightedText highlights={project.highlights} text={project.description} />
+							</p>}
+						</div>
+						<div className='max-[760px]:order-2'>
 							<p className='m-0 text-[16px] font-bold uppercase tracking-[.14em]'>
 								<MarkerHighlight>Stack</MarkerHighlight>
 							</p>
@@ -104,8 +98,11 @@ export function ProjectSection({ defaultOpen = false, project, tone }: ProjectSe
 									tooltips
 								/>
 							</div>
-						</MotionReveal>
-						<MotionReveal className='flex flex-wrap gap-3 min-[761px]:col-start-1 min-[761px]:row-start-2 min-[761px]:mt-7 max-[760px]:order-3'>
+						</div>
+						<div className='flex flex-wrap gap-3 min-[761px]:col-start-1 min-[761px]:row-start-2 min-[761px]:mt-7 max-[760px]:order-3'>
+							<Link className={darkButton} href={`/projects/${project.id}`}>
+								Read case study <ArrowUpRight size={16} className='ml-1.5' aria-hidden='true' />
+							</Link>
 							{project.githubUrl && (
 								<a
 									className={darkButton}
@@ -134,7 +131,7 @@ export function ProjectSection({ defaultOpen = false, project, tone }: ProjectSe
 									/>
 								</a>
 							)}
-						</MotionReveal>
+						</div>
 					</div>
 				</div>
 			</ProjectAccordion>

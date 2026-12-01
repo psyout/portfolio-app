@@ -5,7 +5,7 @@ import { siteContent } from '@/data/portfolio';
 import './globals.css';
 
 const { title, description } = siteContent.metadata;
-const googleTagManagerId = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-THNG8G88';
+const googleTagManagerId = process.env.NEXT_PUBLIC_GTM_ID;
 
 const themeScript = `
 	(() => {
@@ -89,7 +89,7 @@ export default function RootLayout({
 			lang='en'
 			suppressHydrationWarning>
 			<head>
-				<Script
+				{googleTagManagerId && <Script
 					id='google-tag-manager'
 					strategy='beforeInteractive'
 					dangerouslySetInnerHTML={{
@@ -99,7 +99,7 @@ export default function RootLayout({
 						'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 						})(window,document,'script','dataLayer','${googleTagManagerId}');`,
 					}}
-				/>
+				/>}
 				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
 				<link
 					rel='preconnect'
@@ -111,12 +111,12 @@ export default function RootLayout({
 					crossOrigin='anonymous'
 				/>
 				<link
-					href='https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Titillium+Web:wght@800;900&family=Ubuntu:wght@400;500;700&family=Roboto+Slab:wght@400;500;600;700&display=swap'
+					href='https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap'
 					rel='stylesheet'
 				/>
 			</head>
 			<body>
-				<noscript>
+				{googleTagManagerId && <noscript>
 					<iframe
 						src={`https://www.googletagmanager.com/ns.html?id=${googleTagManagerId}`}
 						title='Google Tag Manager'
@@ -124,7 +124,7 @@ export default function RootLayout({
 						width='0'
 						style={{ display: 'none', visibility: 'hidden' }}
 					/>
-				</noscript>
+				</noscript>}
 				{children}
 				<Script
 					id='person-schema'

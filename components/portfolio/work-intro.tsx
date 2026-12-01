@@ -12,6 +12,7 @@ export function WorkIntro() {
 				<div className='mt-1 flex flex-wrap items-end justify-between gap-5'>
 					<h2 className={`m-0 ${sectionTitle}`}>{work.title}</h2>
 				</div>
+				<p className='mb-0 mt-4 max-w-150 text-[16px] leading-[1.65] text-portfolio-text/70'>A closer look at selected client and product work, from the interface to the systems behind it.</p>
 			</div>
 		</section>
 	);

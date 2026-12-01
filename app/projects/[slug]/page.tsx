@@ -75,9 +75,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 										{project.status}
 									</span>
 								)}
-								<p className='m-0 text-[12px] font-semibold uppercase tracking-[.14em] text-portfolio-title'>
-									{project.number} · {project.type}
-								</p>
+								<p className='m-0 text-[12px] font-semibold uppercase tracking-[.14em] text-portfolio-title'>{project.type}</p>
 								<h1 className='title-font mb-0 mt-3 text-[clamp(38px,8vw,72px)] font-semibold leading-[.95] tracking-[-.05em]'>
 									{project.title}
 								</h1>
@@ -91,6 +89,33 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 							tone={projectIndex}
 						/>
 
+						{project.caseStudy && (
+							<section aria-labelledby='case-study-title' className='mt-14 border-t border-portfolio-line pt-10'>
+								<p className='m-0 text-xs font-bold uppercase tracking-[.16em] text-portfolio-title'>The work behind the interface</p>
+								<h2 id='case-study-title' className='mb-0 mt-3 text-[clamp(28px,4vw,42px)] font-semibold leading-tight'>How I approached {project.title}</h2>
+								<div className='mt-9 grid gap-8 min-[760px]:grid-cols-2'>
+									<div>
+										<h3 className='m-0 text-sm font-bold uppercase tracking-[.12em] text-portfolio-title'>Challenge</h3>
+										<p className='mt-3 text-[17px] leading-[1.7]'>{project.caseStudy.challenge}</p>
+									</div>
+									<div>
+										<h3 className='m-0 text-sm font-bold uppercase tracking-[.12em] text-portfolio-title'>My role</h3>
+										<p className='mt-3 text-[17px] leading-[1.7]'>{project.caseStudy.role}</p>
+									</div>
+								</div>
+								<div className='mt-7 rounded-2xl bg-portfolio-sea-glass p-6 min-[760px]:p-8'>
+									<h3 className='m-0 text-sm font-bold uppercase tracking-[.12em] text-portfolio-title'>Key decisions and implementation</h3>
+									<ul className='mb-0 mt-5 grid gap-4 pl-5 text-[16px] leading-[1.65]'>
+										{project.caseStudy.approach.map((step) => <li key={step}>{step}</li>)}
+									</ul>
+								</div>
+								<div className='mt-8 border-l-4 border-portfolio-title pl-5'>
+									<h3 className='m-0 text-sm font-bold uppercase tracking-[.12em] text-portfolio-title'>Result</h3>
+									<p className='mb-0 mt-3 text-[17px] leading-[1.7]'>{project.caseStudy.result}</p>
+								</div>
+							</section>
+						)}
+
 						<div className='grid grid-cols-[minmax(0,7fr)_minmax(200px,3fr)] gap-x-[clamp(44px,7vw,84px)] pt-12 max-[760px]:grid-cols-1 max-[760px]:gap-y-8'>
 							<div>
 								<h2 className='m-0 text-[16px] font-bold uppercase tracking-[.14em]'>Overview</h2>
@@ -100,6 +125,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 										text={project.story}
 									/>
 								</p>
+								{project.description && <p className='mb-0 mt-4 text-pretty text-[17px] leading-[1.7] text-portfolio-text/70'>{project.description}</p>}
 							</div>
 							<div>
 								<h2 className='m-0 text-[16px] font-bold uppercase tracking-[.14em]'>Stack</h2>

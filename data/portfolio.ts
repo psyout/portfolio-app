@@ -6,7 +6,6 @@ export type ProjectSlide = {
 
 export type Project = {
 	id: string;
-	number: string;
 	title: string;
 	eyebrow: string;
 	type: string;
@@ -19,6 +18,12 @@ export type Project = {
 	liveUrl: string;
 	githubUrl: string;
 	slides: ProjectSlide[];
+	caseStudy?: {
+		challenge: string;
+		role: string;
+		approach: string[];
+		result: string;
+	};
 };
 
 export type Capability = {
@@ -96,7 +101,6 @@ export const siteContent = {
 export const projects: Project[] = [
 	{
 		id: 'puretide',
-		number: '',
 		title: 'Puretide',
 		eyebrow: 'Privacy-first commerce',
 		type: 'E-commerce Web App',
@@ -109,6 +113,16 @@ export const projects: Project[] = [
 		highlights: ['Next.js', 'TypeScript', 'Tailwind CSS', 'APIs', 'Zoho', 'CI/CD workflows'],
 		liveUrl: 'https://puretide.ca',
 		githubUrl: 'https://github.com/psyout/puretide',
+		caseStudy: {
+			challenge: 'Make a complete shopping experience work without relying on third-party tracking, while keeping inventory and fulfillment connected to the business workflow.',
+			role: 'Full-stack development and storefront design.',
+			approach: [
+				'Built a responsive storefront and persistent cart with Next.js, TypeScript, and Tailwind CSS.',
+				'Kept inventory and order integrations behind server-side APIs so the browser does not need direct access to those services.',
+				'Connected Zoho inventory, Wrike fulfillment, and transactional email to the order workflow.',
+			],
+			result: 'An active-development storefront that connects the customer journey to inventory and fulfillment while preserving the project’s privacy-first direction.',
+		},
 		slides: [
 			{ image: '/static/images/puretide-products.webp', label: 'Product collection' },
 			{ image: '/static/images/puretide-product-item.webp', label: 'Product details' },
@@ -118,7 +132,6 @@ export const projects: Project[] = [
 	},
 	{
 		id: 'vansippy',
-		number: '',
 		title: 'Vansippy',
 		status: 'Active Development',
 		eyebrow: 'Location-based discovery',
@@ -131,6 +144,16 @@ export const projects: Project[] = [
 		highlights: ['React', 'Node.js', 'MongoDB', 'Mapbox', 'RESTful API', 'GitHub', 'Express'],
 		liveUrl: 'https://vansippy.com/',
 		githubUrl: 'https://github.com/psyout/capstone-client',
+		caseStudy: {
+			challenge: 'Help people find relevant happy hour deals near them without searching across multiple venue websites.',
+			role: 'Full-stack application development.',
+			approach: [
+				'Combined browser geolocation and Mapbox with a responsive React interface for nearby discovery.',
+				'Built a Node.js and Express API backed by MongoDB to manage venue, location, and search data.',
+				'Added middleware for validation and error handling, with an automated deployment pipeline.',
+			],
+			result: 'An active-development location-based experience with a connected client, API, and data layer.',
+		},
 		slides: [
 			{ image: '/static/images/vansippy-location.webp', label: 'Map experience' },
 			{ image: '/static/images/vansippy-mobile1.png', label: 'Mobile results', fit: 'contain' },
@@ -139,7 +162,6 @@ export const projects: Project[] = [
 	},
 	{
 		id: 'andes-builders',
-		number: '',
 		title: 'Andes Builders',
 		eyebrow: 'Construction and renovation',
 		type: 'WordPress website',
@@ -150,6 +172,15 @@ export const projects: Project[] = [
 		highlights: ['WordPress', 'PHP', 'WooCommerce', 'custom CSS'],
 		liveUrl: 'https://andesbuilders.com/',
 		githubUrl: '',
+		caseStudy: {
+			challenge: 'Give a residential construction business a credible web presence that makes its services and enquiry path easy to understand.',
+			role: 'WordPress setup, theme customization, and responsive interface work.',
+			approach: [
+				'Customized the WordPress theme with CSS and PHP to align layouts with the business’s service positioning.',
+				'Used Elementor to keep page content editable and structured the pages around clear enquiry paths.',
+			],
+			result: 'A responsive service website that presents the company’s work and gives prospective customers a direct route to enquire.',
+		},
 		slides: [
 			{ image: '/static/images/andes-builders-craftsmanship.webp', label: 'Craftsmanship' },
 			{ image: '/static/images/andes-builders-renovation.webp', label: 'Interior renovation' },
@@ -158,7 +189,6 @@ export const projects: Project[] = [
 	},
 	{
 		id: 'instock',
-		number: '',
 		title: 'InStock',
 		eyebrow: 'Inventory operations',
 		type: 'Management system',
@@ -169,6 +199,16 @@ export const projects: Project[] = [
 		highlights: ['React', 'Express', 'MySQL', 'Knex', 'Node', 'Sass', 'API'],
 		liveUrl: '',
 		githubUrl: 'https://github.com/mannyv123/instock-client',
+		caseStudy: {
+			challenge: 'Make everyday inventory and warehouse updates easier to manage across a shared system.',
+			role: 'Collaborative full-stack development in an Agile team.',
+			approach: [
+				'Built responsive React and Sass interfaces for CRUD workflows, search, and inventory tables.',
+				'Connected the interface to a Node.js and Express API with MySQL and Knex for data access.',
+				'Added validation and confirmation states to make common inventory actions clearer.',
+			],
+			result: 'A working management system covering core inventory and warehouse workflows.',
+		},
 		slides: [
 			{ image: '/static/images/instock-card.jpg', label: 'Inventory overview' },
 			{ image: '/static/images/instock-mockup.jpg', label: 'Warehouse workflow' },
@@ -178,7 +218,6 @@ export const projects: Project[] = [
 	},
 	{
 		id: 'transportes-moran',
-		number: '',
 		title: 'Transportes Moran',
 		eyebrow: 'Service business platform',
 		type: 'Corporate website',
@@ -198,7 +237,6 @@ export const projects: Project[] = [
 	},
 	{
 		id: 'brainflix',
-		number: '',
 		title: 'BrainFlix',
 		eyebrow: 'Video platform',
 		type: 'Full-stack React app',
@@ -218,7 +256,6 @@ export const projects: Project[] = [
 	},
 	{
 		id: 'bandsite',
-		number: '',
 		title: 'Bandsite',
 		eyebrow: 'Music and community',
 		type: 'Interactive band website',
