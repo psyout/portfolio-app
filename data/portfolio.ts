@@ -126,8 +126,8 @@ export const projects: Project[] = [
 		slides: [
 			{ image: '/static/images/puretide-products.webp', label: 'Product collection' },
 			{ image: '/static/images/puretide-product-item.webp', label: 'Product details' },
-			{ image: '/static/images/puretide-mobile1.png', label: 'Mobile storefront', fit: 'contain' },
-			{ image: '/static/images/puretide-mobile2.png', label: 'Mobile checkout', fit: 'contain' },
+			{ image: '/static/images/puretide-mobile1.webp', label: 'Mobile storefront', fit: 'contain' },
+			{ image: '/static/images/puretide-mobile2.webp', label: 'Mobile checkout', fit: 'contain' },
 		],
 	},
 	{
@@ -156,8 +156,8 @@ export const projects: Project[] = [
 		},
 		slides: [
 			{ image: '/static/images/vansippy-location.webp', label: 'Map experience' },
-			{ image: '/static/images/vansippy-mobile1.png', label: 'Mobile results', fit: 'contain' },
-			{ image: '/static/images/vansippy-mobile2.png', label: 'Deal details', fit: 'contain' },
+			{ image: '/static/images/vansippy-mobile1.webp', label: 'Mobile results', fit: 'contain' },
+			{ image: '/static/images/vansippy-mobile2.webp', label: 'Deal details', fit: 'contain' },
 		],
 	},
 	{
@@ -210,10 +210,10 @@ export const projects: Project[] = [
 			result: 'A working management system covering core inventory and warehouse workflows.',
 		},
 		slides: [
-			{ image: '/static/images/instock-card.jpg', label: 'Inventory overview' },
-			{ image: '/static/images/instock-mockup.jpg', label: 'Warehouse workflow' },
-			{ image: '/static/images/instock-mockup-edit.jpg', label: 'Edit inventory' },
-			{ image: '/static/images/instock-mockup-delete.jpg', label: 'Delete confirmation' },
+			{ image: '/static/images/instock-card.webp', label: 'Inventory overview' },
+			{ image: '/static/images/instock-mockup.webp', label: 'Warehouse workflow' },
+			{ image: '/static/images/instock-mockup-edit.webp', label: 'Edit inventory' },
+			{ image: '/static/images/instock-mockup-delete.webp', label: 'Delete confirmation' },
 		],
 	},
 	{
@@ -229,10 +229,10 @@ export const projects: Project[] = [
 		liveUrl: 'https://www.transportesmoran.cl/',
 		githubUrl: 'https://github.com/psyout/transportes-moran',
 		slides: [
-			{ image: '/static/images/transportes-moran-card.jpg', label: 'Homepage' },
-			{ image: '/static/images/transportes-moran-servicios.jpg', label: 'Services' },
-			{ image: '/static/images/transportes-moran-laptop-mockup.png', label: 'Responsive layout', fit: 'contain' },
-			{ image: '/static/images/transportes-moran-laptop-mockup2.png', label: 'Project presentation', fit: 'contain' },
+			{ image: '/static/images/transportes-moran-card.webp', label: 'Homepage' },
+			{ image: '/static/images/transportes-moran-servicios.webp', label: 'Services' },
+			{ image: '/static/images/transportes-moran-laptop-mockup.webp', label: 'Responsive layout', fit: 'contain' },
+			{ image: '/static/images/transportes-moran-laptop-mockup2.webp', label: 'Project presentation', fit: 'contain' },
 		],
 	},
 	{
@@ -248,10 +248,10 @@ export const projects: Project[] = [
 		liveUrl: '',
 		githubUrl: 'https://github.com/psyout/felipe-gonzalez-brainflix',
 		slides: [
-			{ image: '/static/images/brainflix.jpg', label: 'Video player' },
-			{ image: '/static/images/brainflix-add-comment.jpg', label: 'Comments' },
-			{ image: '/static/images/brainflix-server.jpg', label: 'API server' },
-			{ image: '/static/images/brainflix-upload.jpg', label: 'Video upload' },
+			{ image: '/static/images/brainflix.webp', label: 'Video player' },
+			{ image: '/static/images/brainflix-add-comment.webp', label: 'Comments' },
+			{ image: '/static/images/brainflix-server.webp', label: 'API server' },
+			{ image: '/static/images/brainflix-upload.webp', label: 'Video upload' },
 		],
 	},
 	{
@@ -267,8 +267,8 @@ export const projects: Project[] = [
 		liveUrl: 'https://felipegonzalez.dev/bandsite/',
 		githubUrl: '',
 		slides: [
-			{ image: '/static/images/bandsite.jpg', label: 'Band story' },
-			{ image: '/static/images/bandsite-shows.jpg', label: 'Tour dates' },
+			{ image: '/static/images/bandsite.webp', label: 'Band story' },
+			{ image: '/static/images/bandsite-shows.webp', label: 'Tour dates' },
 		],
 	},
 ];

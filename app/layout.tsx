@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 		type: 'website',
 		images: [
 			{
-				url: '/static/images/profile-picture.jpg',
+				url: '/static/images/profile-picture.webp',
 				width: 1200,
 				height: 1200,
 				alt: 'Felipe Gonzalez',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 		card: 'summary_large_image',
 		title,
 		description,
-		images: ['/static/images/profile-picture.jpg'],
+		images: ['/static/images/profile-picture.webp'],
 	},
 	robots: {
 		index: true,
@@ -67,7 +67,7 @@ const personSchema = {
 	'@type': 'Person',
 	name: 'Felipe Gonzalez',
 	url: 'https://felipegonzalez.dev',
-	image: 'https://felipegonzalez.dev/static/images/profile-picture.jpg',
+	image: 'https://felipegonzalez.dev/static/images/profile-picture.webp',
 	jobTitle: 'Full-Stack Developer',
 	address: {
 		'@type': 'PostalAddress',
