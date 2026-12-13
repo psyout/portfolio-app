@@ -122,7 +122,7 @@ export function ContactForm() {
 				className='min-h-8'
 				aria-live='polite'>
 				{emailSent && <p className='mb-0 mt-3 text-[13px] font-semibold text-portfolio-title'>Message sent successfully.</p>}
-				{error && <p className='mb-0 mt-3 text-[13px] font-semibold text-red-700'>Failed to send the message. Please try again.</p>}
+				{error && <p className='mb-0 mt-3 text-[13px] font-semibold text-[#ffd8d8]'>Failed to send the message. Please try again.</p>}
 			</div>
 		</div>
 	);

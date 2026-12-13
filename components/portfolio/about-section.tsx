@@ -46,7 +46,7 @@ export function AboutSection() {
 						<div className='relative size-50 overflow-hidden rounded-full border-4 border-portfolio-mint bg-white'>
 							<Image
 								className='origin-[50%_40%] scale-[2.8] object-contain saturate-50'
-								src='/static/images/profile-picture.jpg'
+								src='/static/images/profile-picture.webp'
 								alt='Felipe Gonzalez smiling'
 								fill
 								sizes='200px'

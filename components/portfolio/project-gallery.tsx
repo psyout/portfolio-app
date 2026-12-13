@@ -26,6 +26,8 @@ export function ProjectGallery({ project, slides, tone }: ProjectGalleryProps) {
 	const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
 	const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 	const closeButton = useRef<HTMLButtonElement>(null);
+	const dialog = useRef<HTMLDivElement>(null);
+	const focusBeforeOpen = useRef<HTMLElement | null>(null);
 	const touchStart = useRef<number | null>(null);
 	const activeSlide = slides[active];
 
@@ -41,6 +43,10 @@ export function ProjectGallery({ project, slides, tone }: ProjectGalleryProps) {
 		setActive((current) => (current + direction + slides.length) % slides.length);
 	};
 
+	const openLightbox = () => {
+		focusBeforeOpen.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+		setLightboxOpen(true);
+	};
 	const closeLightbox = () => setLightboxOpen(false);
 
 	useEffect(() => {
@@ -52,6 +58,19 @@ export function ProjectGallery({ project, slides, tone }: ProjectGalleryProps) {
 
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (event.key === 'Escape') closeLightbox();
+			if (event.key === 'Tab') {
+				const focusable = Array.from(dialog.current?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)') ?? []);
+				if (focusable.length === 0) return;
+				const first = focusable[0];
+				const last = focusable[focusable.length - 1];
+				if (event.shiftKey && document.activeElement === first) {
+					event.preventDefault();
+					last.focus();
+				} else if (!event.shiftKey && document.activeElement === last) {
+					event.preventDefault();
+					first.focus();
+				}
+			}
 			if (event.key === 'ArrowLeft') {
 				setActive((current) => (current - 1 + slides.length) % slides.length);
 			}
@@ -64,6 +83,7 @@ export function ProjectGallery({ project, slides, tone }: ProjectGalleryProps) {
 		return () => {
 			document.body.style.overflow = previousOverflow;
 			window.removeEventListener('keydown', onKeyDown);
+			focusBeforeOpen.current?.focus();
 		};
 	}, [lightboxOpen, slides.length]);
 
@@ -87,7 +107,7 @@ export function ProjectGallery({ project, slides, tone }: ProjectGalleryProps) {
 					className={`${slideClass} pointer-events-auto opacity-100`}
 					key={activeSlide.image}
 					aria-label={`Open ${project}: ${activeSlide.label} at full size`}
-					onClick={() => setLightboxOpen(true)}>
+					onClick={openLightbox}>
 						{!loadedImages[activeSlide.image] && !failedImages[activeSlide.image] && (
 							<span
 								className='image-skeleton absolute inset-0'
@@ -116,7 +136,7 @@ export function ProjectGallery({ project, slides, tone }: ProjectGalleryProps) {
 				<button
 					className='absolute right-5 top-5 z-5 inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-portfolio-pine/80 px-4 py-2.5 text-[11px] font-bold uppercase tracking-[.12em] text-white backdrop-blur transition-colors hover:bg-portfolio-turquoise'
 					type='button'
-					onClick={() => setLightboxOpen(true)}
+					onClick={openLightbox}
 					aria-label={`Open ${project} gallery in full view`}>
 					<Expand
 						size={14}
@@ -152,17 +172,18 @@ export function ProjectGallery({ project, slides, tone }: ProjectGalleryProps) {
 			<div
 				className='mt-4 flex items-center justify-between gap-5'
 				aria-label='Choose an image'>
-				<p className='m-0 text-[12px] font-semibold text-portfolio-text/55'></p>
-				<div className='flex items-center gap-2'>
+				<p className='m-0 text-[12px] font-semibold text-portfolio-text/70'>{activeSlide.label}</p>
+				<div className='flex items-center gap-0'>
 					{slides.map((slide, index) => (
 						<button
 							type='button'
 							key={slide.image}
-							className={`h-2.5 cursor-pointer rounded-full border-0 p-0 transition-[width,background-color] duration-300 ${active === index ? 'w-8 bg-portfolio-turquoise' : 'w-2.5 bg-portfolio-mint hover:bg-portfolio-lime'}`}
+							className='grid size-11 cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0'
 							onClick={() => setActive(index)}
 							aria-label={`Show image ${index + 1}: ${slide.label}`}
-							aria-current={active === index ? 'true' : undefined}
-						/>
+							aria-current={active === index ? 'true' : undefined}>
+							<span aria-hidden='true' className={`h-2.5 rounded-full transition-[width,background-color] duration-300 ${active === index ? 'w-8 bg-portfolio-turquoise' : 'w-2.5 bg-portfolio-mint'}`} />
+						</button>
 					))}
 				</div>
 			</div>
@@ -170,6 +191,7 @@ export function ProjectGallery({ project, slides, tone }: ProjectGalleryProps) {
 			{lightboxOpen &&
 				createPortal(
 					<div
+						ref={dialog}
 						className='fixed inset-0 z-100 grid h-svh w-screen animate-[lightbox-in_.2s_ease-out] place-items-center bg-[rgb(10_14_11/96%)] px-[clamp(18px,5vw,76px)] pb-13.5 pt-[clamp(72px,8vw,110px)] text-white motion-reduce:animate-none max-[760px]:p-0'
 						role='dialog'
 						aria-modal='true'

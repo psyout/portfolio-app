@@ -1,8 +1,6 @@
 # Felipe Gonzalez — Portfolio
 
-The source for Felipe Gonzalez's full-stack development and design portfolio.
-It showcases selected projects, technical capabilities, and contact details in
-a responsive single-page experience.
+A Next.js portfolio for Felipe Gonzalez, featuring selected work, individual project pages, experience, capabilities, and a contact form.
 
 ## Prerequisites
 
@@ -15,15 +13,16 @@ npm install
 npm run dev
 ```
 
-The local development server runs with Vinext and Cloudflare's Vite integration.
+Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` to enable the contact form. The optional `NEXT_PUBLIC_GTM_ID` enables Google Tag Manager. No analytics script loads when that variable is unset.
 
 ## Project structure
 
-- `app/page.tsx` contains the portfolio content and project data.
-- `app/project-gallery.tsx` provides the accessible project carousels and lightbox.
-- `app/globals.css` contains the site-wide responsive design.
-- `public/static/images/` contains the portfolio photography and mockups.
-- `.openai/hosting.json` configures the OpenAI Sites project.
+- `data/portfolio.ts`: project content, case studies, and site copy
+- `app/page.tsx`: homepage and featured project selection
+- `app/projects/[slug]/page.tsx`: statically generated project pages
+- `components/portfolio/`: portfolio sections, navigation, gallery, and contact form
+- `app/globals.css`: color tokens and global styles
+- `public/static/images/`: project and profile images
 
 ## Commands
 
