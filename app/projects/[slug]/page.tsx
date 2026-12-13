@@ -78,11 +78,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 								<p className='m-0 text-[12px] font-semibold uppercase tracking-[.14em] text-portfolio-title'>
 									{project.number} · {project.type}
 								</p>
-								<h1 className='title-font mb-0 mt-3 text-[clamp(38px,8vw,72px)] font-semibold leading-[.95] tracking-[-.05em]'>
-									{project.title}
-								</h1>
+								<h1 className='title-font mb-0 mt-3 text-[clamp(1.5rem,8vw,2.7rem)] font-semibold leading-[.95] tracking-[-.05em]'>{project.title}</h1>
 							</div>
-							<p className='m-0 max-w-155 text-pretty text-[clamp(18px,2.2vw,22px)] leading-normal text-portfolio-text/75'>{project.intro}</p>
+							<p className='m-0 max-w-155 text-pretty text-[clamp(1rem,2.2vw,1.2rem)] leading-normal text-portfolio-text/75'>{project.intro}</p>
 						</header>
 
 						<ProjectGallery
@@ -94,7 +92,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 						<div className='grid grid-cols-[minmax(0,7fr)_minmax(200px,3fr)] gap-x-[clamp(44px,7vw,84px)] pt-12 max-[760px]:grid-cols-1 max-[760px]:gap-y-8'>
 							<div>
 								<h2 className='m-0 text-[16px] font-bold uppercase tracking-[.14em]'>Overview</h2>
-								<p className='mb-0 mt-4 text-pretty text-[17px] leading-[1.7] text-portfolio-text/70'>
+								<p className='mb-0 mt-4 text-pretty text-[17px] leading-[1.5] text-portfolio-text/70'>
 									<HighlightedText
 										highlights={project.highlights}
 										text={project.story}

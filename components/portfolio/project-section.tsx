@@ -30,7 +30,7 @@ export function ProjectSection({ defaultOpen = false, project, tone }: ProjectSe
 					<>
 						<div className='col-start-1 row-start-1 min-w-0'>
 							{project.status && (
-								<span className='mb-4 inline-flex items-center gap-2 rounded-full border border-portfolio-mint bg-portfolio-mint/20 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[.12em] text-portfolio-title'>
+								<span className='mb-4 inline-flex items-center gap-2 rounded-full border-portfolio-mint bg-portfolio-mint/20 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[.12em] text-portfolio-title'>
 									<span
 										className='relative flex size-2'
 										aria-hidden='true'>
@@ -49,7 +49,7 @@ export function ProjectSection({ defaultOpen = false, project, tone }: ProjectSe
 							aria-label={`${project.title} technology stack`}>
 							{project.details.map((technology) => (
 								<li
-									className='rounded-full border border-portfolio-mint bg-portfolio-mint/30 px-3 py-1.5 text-[11px] font-semibold text-portfolio-text/75 transition-colors duration-300 even:border-portfolio-lime/70 even:bg-portfolio-lime/18 &:nth-[3n]:border-portfolio-tertiary/55 &:nth-[3n]:bg-portfolio-tertiary/15 group-hover:border-portfolio-turquoise/55'
+									className='rounded-full  border-portfolio-mint bg-portfolio-mint/30 px-3 py-1.5 text-[11px] font-semibold text-portfolio-text/75 transition-colors duration-300 even:border-portfolio-lime/70 even:bg-portfolio-lime/18 &:nth-[3n]:border-portfolio-tertiary/55 &:nth-[3n]:bg-portfolio-tertiary/15 group-hover:border-portfolio-turquoise/55'
 									key={technology}>
 									{technology}
 								</li>
@@ -61,7 +61,7 @@ export function ProjectSection({ defaultOpen = false, project, tone }: ProjectSe
 					<MotionReveal>
 						<div className='grid gap-5 px-1 pb-8 min-[760px]:grid-cols-[.45fr_1.55fr] min-[760px]:items-start min-[760px]:gap-12'>
 							<p className='m-0 border-l-4 border-portfolio-lime py-1 pl-4 text-[13px] font-bold uppercase tracking-[.14em] text-portfolio-title'>Case study</p>
-							<p className='m-0 max-w-155 text-[clamp(16px,2vw,18px)] font-regular leading-normal text-portfolio-text/75 text-pretty'>{project.intro}</p>
+							<p className='m-0 max-w-155 text-[clamp(0.9rem,2vw,1rem)] font-regular leading-normal text-portfolio-text/75 text-pretty'>{project.intro}</p>
 						</div>
 					</MotionReveal>
 

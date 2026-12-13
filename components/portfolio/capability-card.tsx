@@ -32,14 +32,14 @@ export function CapabilityCard({ capability, index, skills, tools }: CapabilityC
 
 	return (
 		<article
-			className='capability-card relative isolate overflow-hidden rounded-[22px] border border-portfolio-line bg-portfolio-surface shadow-md shadow-accent transition-colors duration-200 hover:bg-portfolio-lime/20'
+			className='capability-card relative isolate overflow-hidden rounded-[22px] border-portfolio-line bg-portfolio-surface shadow-md shadow-accent transition-colors duration-200 hover:bg-portfolio-lime/20'
 			ref={cardRef}>
 			<motion.span
 				className='capability-scroll-fill pointer-events-none absolute left-6 top-6 z-0 size-12 rounded-full bg-portfolio-sea-glass transition-colors duration-200'
 				style={{ scale: reduceMotion ? 1 : fillScale }}
 				aria-hidden='true'
 			/>
-			<div className='relative z-1 flex min-[760px]:min-h-[390px] flex-col p-6'>
+			<div className='relative z-1 flex min-[760px]:min-h-97.5 flex-col p-6'>
 				<div className='flex items-center gap-4'>
 					<motion.span
 						className='capability-icon relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-portfolio-sea-glass text-portfolio-title transition-colors duration-200'

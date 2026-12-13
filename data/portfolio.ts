@@ -53,9 +53,9 @@ export const siteContent = {
 		projectsLabel: 'Projects',
 	},
 	hero: {
-		title: 'Thoughtful products.',
-		titleAccent: 'Built all the way through.',
-		summary: "I'm Felipe. I combine product-minded design with practical full-stack development to make complex ideas feel clear and useful.",
+		title: 'Thoughtful products',
+		titleAccent: 'Built all the way through',
+		summary: "I'm Felipe. I combine product-minded design with practical full-stack development to make complex ideas feel clear and useful",
 		location: 'Vancouver, BC',
 		roles: ['Full Stack Developer', 'Web Developer', 'CSS Enthusiast', 'a Human'],
 	},
@@ -258,17 +258,17 @@ export const focusAreas: FocusArea[] = [
 	{
 		icon: 'code',
 		title: 'Design + development',
-		body: 'I bring design thinking to every layer, from the interface to the systems behind it.',
+		body: 'I bring design thinking to every layer, from the interface to the systems behind it',
 	},
 	{
 		icon: 'people',
 		title: 'Clear communication',
-		body: 'Client work and team training taught me to explain trade-offs clearly and keep projects moving.',
+		body: 'Client work and team training taught me to explain trade-offs clearly and keep projects moving',
 	},
 	{
 		icon: 'languages',
 		title: 'Bilingual perspective',
-		body: 'Fluent in English and Spanish, with experience working across Canada and Chile.',
+		body: 'Fluent in English and Spanish, with experience working across Canada and Chile',
 	},
 ];
 
