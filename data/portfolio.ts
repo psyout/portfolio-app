@@ -124,10 +124,10 @@ export const projects: Project[] = [
 			result: 'An active-development storefront that connects the customer journey to inventory and fulfillment while preserving the project’s privacy-first direction.',
 		},
 		slides: [
-			{ image: '/static/images/puretide-products.webp', label: 'Product collection' },
-			{ image: '/static/images/puretide-product-item.webp', label: 'Product details' },
-			{ image: '/static/images/puretide-mobile1.webp', label: 'Mobile storefront', fit: 'contain' },
-			{ image: '/static/images/puretide-mobile2.webp', label: 'Mobile checkout', fit: 'contain' },
+			{ image: '/static/images/puretide-products.webp', label: '' },
+			{ image: '/static/images/puretide-product-item.webp', label: '' },
+			{ image: '/static/images/puretide-mobile1.webp', label: '', fit: 'contain' },
+			{ image: '/static/images/puretide-mobile2.webp', label: '', fit: 'contain' },
 		],
 	},
 	{

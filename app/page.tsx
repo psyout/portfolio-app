@@ -42,12 +42,9 @@ export default function Home() {
 								<div className='mx-auto max-w-240 border-b border-portfolio-line pb-5'>
 									<h2
 										id='more-work-title'
-										className='mb-0 mt-2 text-[clamp(25px,3vw,32px)] font-semibold'>
+										className='mb-0 mt-2 text-[clamp(25px,3vw,32px)] text-portfolio-text/90 font-semibold'>
 										Additional projects
 									</h2>
-									<p className='mb-0 mt-2 max-w-150 text-[14px] leading-relaxed text-portfolio-text/70'>
-										Earlier projects across interface design, React, and API development.
-									</p>
 								</div>
 							</div>
 							{moreProjects.map((project, index) => (
