@@ -2,7 +2,6 @@ import { ArrowUpRight, Github, Globe2 } from 'lucide-react';
 import Link from 'next/link';
 import type { Project } from '@/data/portfolio';
 import MotionReveal from '@/components/ui/motion-reveal';
-import { MarkerHighlight } from './marker-highlight';
 import { HighlightedText } from './highlighted-text';
 import { LazyProjectGallery } from './lazy-project-gallery';
 import { ProjectAccordion } from './project-accordion';
@@ -46,7 +45,10 @@ export function ProjectSection({ defaultOpen = false, lastInGroup = false, proje
 								</span>
 							)}
 							<span className={`block font-semibold uppercase tracking-[.14em] text-portfolio-title ${secondary ? 'text-[11px]' : 'text-[12px]'}`}>{project.type}</span>
-							<span className={`title-font mt-0.5 block font-semibold leading-tight tracking-[-.035em] ${secondary ? 'text-[clamp(22px,2vw,25px)]' : 'text-[clamp(26px,2.1vw,28px)]'}`}>{project.title}</span>
+							<span
+								className={`title-font mt-0.5 block font-semibold leading-tight tracking-[-.035em] text-portfolio-text/80 ${secondary ? 'text-[clamp(22px,2vw,25px)]' : 'text-[clamp(26px,2.1vw,28px)]'}`}>
+								{project.title}
+							</span>
 						</div>
 
 						<ul
@@ -63,10 +65,10 @@ export function ProjectSection({ defaultOpen = false, lastInGroup = false, proje
 					</>
 				}>
 				<div className={`${lastInGroup ? '' : 'border-b border-portfolio-line'} pb-12 pt-2 md:pt-4`}>
-						<div className='grid gap-5 px-1 pb-8 min-[760px]:grid-cols-[.45fr_1.55fr] min-[760px]:items-start min-[760px]:gap-12'>
-							<p className='m-0 border-l-4 border-portfolio-lime py-1 pl-4 text-[13px] font-bold uppercase tracking-[.14em] text-portfolio-title'>Case study</p>
-							<p className='m-0 max-w-155 text-[clamp(0.9rem,2vw,1rem)] font-regular leading-normal text-portfolio-text/75 text-pretty'>{project.intro}</p>
-						</div>
+					<div className='grid gap-5 px-1 pb-8 min-[760px]:grid-cols-[.45fr_1.55fr] min-[760px]:items-start min-[760px]:gap-12'>
+						<p className='m-0 border-l-4 border-portfolio-lime py-1 pl-4 text-[13px] font-bold uppercase tracking-[.14em] text-portfolio-title'>Case study</p>
+						<p className='m-0 max-w-155 text-[clamp(0.9rem,2vw,1rem)] font-regular leading-normal text-portfolio-text/75 text-pretty'>{project.intro}</p>
+					</div>
 
 					<MotionReveal frame>
 						<LazyProjectGallery
@@ -78,23 +80,24 @@ export function ProjectSection({ defaultOpen = false, lastInGroup = false, proje
 
 					<div className='grid grid-cols-[minmax(0,7fr)_minmax(200px,3fr)] gap-x-[clamp(44px,7vw,84px)] px-1 pt-10 max-[760px]:grid-cols-1 max-[760px]:gap-y-8'>
 						<div className='max-[760px]:order-1'>
-							<p className='m-0 text-[16px] font-bold uppercase tracking-[.14em]'>
-								<MarkerHighlight>Overview</MarkerHighlight>
-							</p>
+							<p className='m-0 text-[16px] font-bold uppercase tracking-[.14em]'>Overview</p>
 							<p className='mb-0 mt-4 text-[16px] leading-normal text-portfolio-text/70 text-pretty'>
 								<HighlightedText
 									highlights={project.highlights}
 									text={project.story}
 								/>
 							</p>
-							{project.description && <p className='mb-0 mt-4 text-[16px] leading-normal text-portfolio-text/70 text-pretty'>
-								<HighlightedText highlights={project.highlights} text={project.description} />
-							</p>}
+							{project.description && (
+								<p className='mb-0 mt-4 text-[16px] leading-normal text-portfolio-text/70 text-pretty'>
+									<HighlightedText
+										highlights={project.highlights}
+										text={project.description}
+									/>
+								</p>
+							)}
 						</div>
 						<div className='max-[760px]:order-2'>
-							<p className='m-0 text-[16px] font-bold uppercase tracking-[.14em]'>
-								<MarkerHighlight>Stack</MarkerHighlight>
-							</p>
+							<p className='m-0 text-[16px] font-bold uppercase tracking-[.14em]'>Stack</p>
 							<div className='mt-4 border-t border-portfolio-line pt-5'>
 								<TechnologyStack
 									items={project.details}
@@ -104,9 +107,18 @@ export function ProjectSection({ defaultOpen = false, lastInGroup = false, proje
 							</div>
 						</div>
 						<div className='flex flex-wrap gap-3 min-[761px]:col-start-1 min-[761px]:row-start-2 min-[761px]:mt-7 max-[760px]:order-3'>
-							<Link className={darkButton} href={`/projects/${project.id}`}>
-								Read case study <ArrowUpRight size={16} className='ml-1.5' aria-hidden='true' />
-							</Link>
+							{!secondary && (
+								<Link
+									className={darkButton}
+									href={`/projects/${project.id}`}>
+									Read case study{' '}
+									<ArrowUpRight
+										size={16}
+										className='ml-1.5'
+										aria-hidden='true'
+									/>
+								</Link>
+							)}
 							{project.githubUrl && (
 								<a
 									className={darkButton}

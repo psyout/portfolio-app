@@ -30,19 +30,19 @@ export function SiteHeader() {
 
 	return (
 		<header className='relative z-50 border-b border-portfolio-line bg-portfolio-background px-5 min-[761px]:px-8'>
-			<div className='mx-auto flex h-17 max-w-240 items-center justify-between'>
+			<div className='mx-auto flex h-17 max-w-240 items-center justify-between '>
 				<Link
-					className='logo-font inline-flex items-center text-[1.7rem] font-extrabold no-underline tracking-wide'
+					className='logo-font inline-flex items-center text-[1.7rem] font-extrabold no-underline tracking-normal text-portfolio-text/80'
 					href='/'
 					aria-label={navigation.homeLabel}>
 					<span className='text-portfolio-lime'>[</span>
-					<span>Pips</span>
+					<span>Felipe</span>
 					<span className='text-portfolio-lime'>]</span>
 				</Link>
 				<nav
 					className='hidden items-center gap-4 text-[0.95rem] font-normal min-[761px]:flex'
 					aria-label='Main navigation'>
-					<div className='flex h-7 items-center gap-4 border-r border-portfolio-line pr-4'>
+					<div className='flex h-7 items-center gap-4 border-r border-portfolio-line pr-4 text-portfolio-text/80'>
 						<Link
 							className='leading-none no-underline transition-colors hover:text-portfolio-title border-r border-portfolio-line pr-4'
 							href='/#about'>
@@ -63,7 +63,7 @@ export function SiteHeader() {
 					/>
 
 					<Link
-						className='grid size-8 place-items-center text-portfolio-text no-underline transition-colors hover:text-portfolio-title'
+						className='grid size-8 place-items-center no-underline transition-colors hover:text-portfolio-title text-portfolio-text/80'
 						href={contact.githubUrl}
 						target='_blank'
 						rel='noreferrer'

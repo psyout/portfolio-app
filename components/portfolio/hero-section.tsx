@@ -58,7 +58,7 @@ export function HeroSection() {
 						<LoadReveal
 							className='hero-summary-reveal'
 							delay={0.22}>
-							<p className='hero-summary mb-0 mt-3 text-pretty text-[1rem] leading-normal text-portfolio-text/72 min-[600px]:mt-4 min-[600px]:text-[17px] min-[600px]:leading-[1.65]'>
+							<p className='hero-summary mb-0 mt-3 text-pretty text-[1rem] leading-normal text-portfolio-text/80 min-[600px]:mt-4 min-[600px]:text-[17px] min-[600px]:leading-[1.65]'>
 								{hero.summary}
 							</p>
 						</LoadReveal>

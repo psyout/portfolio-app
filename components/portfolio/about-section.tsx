@@ -3,7 +3,6 @@ import { Code2, FileDown, Languages, MessageCircle, Users } from 'lucide-react';
 import MotionReveal from '@/components/ui/motion-reveal';
 import { focusAreas, siteContent, type FocusArea } from '@/data/portfolio';
 import { AboutDetails } from './about-details';
-import { MarkerHighlight } from './marker-highlight';
 import { ScrollUnderline } from './scroll-underline';
 import { sectionEyebrow } from './styles';
 
@@ -25,7 +24,7 @@ export function AboutSection() {
 					<div className='flex flex-wrap items-center justify-between gap-4 border-b border-white/20 pb-5'>
 						<p className={`m-0 text-white ${sectionEyebrow}`}>{about.eyebrow}</p>
 						<a
-							className='button-hover inline-flex min-h-10 items-center gap-2 rounded-full border border-white/30 px-4 text-[13px] font-semibold text-white no-underline hover:border-portfolio-mint hover:bg-portfolio-mint hover:text-portfolio-pine'
+							className='button-hover inline-flex min-h-10 items-center gap-2 rounded-full border border-white/30 px-4 text-[0.8rem] font-semibold text-white no-underline hover:border-portfolio-mint hover:bg-portfolio-mint hover:text-portfolio-pine'
 							href={about.resumeUrl}
 							target='_blank'
 							rel='noreferrer'>
@@ -45,7 +44,7 @@ export function AboutSection() {
 						frame>
 						<div className='relative size-50 overflow-hidden rounded-full border-4 border-portfolio-mint bg-white'>
 							<Image
-								className='origin-[50%_40%] scale-[2.8] object-contain saturate-50'
+								className='origin-[50%_40%] scale-[1.3] object-contain saturate-10'
 								src='/static/images/profile-picture.webp'
 								alt='Felipe Gonzalez smiling'
 								fill
@@ -94,9 +93,7 @@ export function AboutSection() {
 										strokeWidth={1.8}
 										aria-hidden='true'
 									/>
-									<p className='title-font mb-0 mt-6 text-[20px] font-semibold leading-tight text-white'>
-										<MarkerHighlight>{title}</MarkerHighlight>
-									</p>
+									<p className='title-font mb-0 mt-6 text-[20px] font-semibold leading-tight text-white'>{title}</p>
 									<p className='mb-0 mt-3 text-pretty text-[1rem] leading-[1.6] text-white/65'>{body}</p>
 								</div>
 							</MotionReveal>
