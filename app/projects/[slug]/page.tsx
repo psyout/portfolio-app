@@ -119,7 +119,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 						<div className='grid grid-cols-[minmax(0,7fr)_minmax(200px,3fr)] gap-x-[clamp(44px,7vw,84px)] pt-12 max-[760px]:grid-cols-1 max-[760px]:gap-y-8'>
 							<div>
 								<h2 className='m-0 text-[16px] font-bold uppercase tracking-[.14em]'>Overview</h2>
-								<p className='mb-0 mt-4 text-pretty text-[17px] leading-[1.5] text-portfolio-text/70'>
+								<p className='mb-0 mt-4 text-pretty text-[17px] leading-normal text-portfolio-text/70'>
 									<HighlightedText
 										highlights={project.highlights}
 										text={project.story}
